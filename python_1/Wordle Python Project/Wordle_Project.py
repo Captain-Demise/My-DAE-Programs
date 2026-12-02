@@ -6,7 +6,7 @@ import sys
 from english_words import get_english_words_set
 word_list = get_english_words_set(['web2'])
 words = list(word_list)
-wordle_words= []
+wordle_words = []
 
 # Filters the dictionary for 5 letter words
 for word in words:
@@ -20,13 +20,15 @@ selected = random.choice(wordle_words)
 print("Welcome to Wordle but harder.")
 
 # Defines the Guess Number
-gnum =0
+gnum = 0
+
 
 # Defines Game over as ending the game on a loss
 def Game_Over():
-     print("The word was",selected,".")
-     print("Game over. Try again.")
-     sys.exit()
+    print("The word was", selected, ".")
+    print("Game over. Try again.")
+    sys.exit()
+
 
 # Allows user to guess the word if they are under 12 guesses
 while gnum < 12:
@@ -40,18 +42,18 @@ while gnum < 12:
 # Adds to the counter of incorrect guesses
     elif guess != selected:
         if len(guess) == len(selected):
-             gnum +=1
-             print("Guess #",gnum,":")
+            gnum += 1
+            print("Guess #", gnum, ":")
 
 # Shows what letters are in the correct spots
-             for index, (secret_char, guess_char) in enumerate(zip(selected, guess)):
-                 if secret_char == guess_char:
-                     print(f"Match found! '{guess_char}' at space {index + 1}")
+            for i, (secret_let, guess_let) in enumerate(zip(selected, guess)):
+                if secret_let == guess_let:
+                    print(f"Match found! '{guess_let}' at space {i + 1}")
 
 # Ivalidates words that exceed or understeps 5 letters
         elif len(guess) != len(selected):
-                     print("That guess is invalid. Try again.")
+            print("That guess is invalid. Try again.")
 
 # Ends the game if the user runs out of guesses
 if gnum >= 12:
-     Game_Over()
+    Game_Over()
